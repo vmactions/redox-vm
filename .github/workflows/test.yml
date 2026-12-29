@@ -119,7 +119,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -269,7 +269,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -482,7 +482,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -609,7 +609,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}', 'tar') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         mem: 4096
         debug: true
@@ -679,7 +679,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}', '9p') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         mem: 4096
         debug: true
@@ -791,7 +791,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -888,7 +888,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in Redox
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -970,7 +970,7 @@ jobs:
         echo "LOOKUP=$lookup" >>"$GITHUB_ENV"
     - name: Test in Redox
       continue-on-error: true
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         debug: true
         dns-server: ${{ env.DNS_SERVER }}
@@ -1062,7 +1062,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in Redox
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1110,7 +1110,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1221,7 +1221,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         mem: 4096
         debug: true
@@ -1278,7 +1278,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         mem: 4096
         debug: true
@@ -1353,7 +1353,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         mem: 4096
         debug: true
@@ -1409,7 +1409,7 @@ jobs:
     - name: Test in Redox
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         mem: 4096
         debug: true
@@ -1478,7 +1478,7 @@ jobs:
     - name: Test in Redox
       id: testerr
       continue-on-error: true
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1524,7 +1524,7 @@ jobs:
     - name: Test in Redox
       id: testpass
       continue-on-error: true
-      uses: vmactions/redox-vm@2fa52c46ffdf73939d9633d3964c696be8a5c30e
+      uses: vmactions/redox-vm@3323ca5c994288a0e6d1059656e1697210de9f79
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
